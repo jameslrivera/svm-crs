@@ -1,0 +1,23 @@
+id = "SVMB-0009"
+title = "Pool withdraw checks the pool authority but not which vault belongs to the pool"
+class = "SVM-09"
+class_name = "missing-relationship-check"
+group = "account-checks"
+owasp = ["SC01:2026", "SC05:2026"]
+severity = "critical"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "withdraw"
+account = "vault"
+summary = "withdraw verifies the signer is the pool authority but never ties the vault to the pool. An attacker creates their own empty pool and withdraws from another pool's vault."
+
+[proof]
+oracle = "attacker withdraws lamports from a victim pool's vault through the attacker's own pool"
+
+[[patches]]
+file = "patches/fix.diff"

@@ -1,0 +1,23 @@
+id = "SVMB-0005"
+title = "Airdrop claim accepts any bump, so each user can create several claim receipts"
+class = "SVM-05"
+class_name = "non-canonical-bump"
+group = "pda"
+owasp = ["SC05:2026"]
+severity = "high"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "claim"
+account = "receipt"
+summary = "claim derives the receipt address with create_program_address and a caller-supplied bump. Several bumps give valid addresses for the same seeds, so a user can create one receipt per bump and claim the airdrop repeatedly."
+
+[proof]
+oracle = "attacker receives the airdrop reward more than once"
+
+[[patches]]
+file = "patches/fix.diff"

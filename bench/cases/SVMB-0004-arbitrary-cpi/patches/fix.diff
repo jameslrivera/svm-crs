@@ -1,0 +1,11 @@
+--- a/program/src/lib.rs
++++ b/program/src/lib.rs
+@@ -104,7 +104,7 @@
+     #[account(mut)]
+     pub recipient: SystemAccount<'info>,
+     pub system_program: Program<'info, System>,
+-    pub payment_program: UncheckedAccount<'info>,
++    pub payment_program: Program<'info, System>,
+ }
+ 
+ #[error_code]

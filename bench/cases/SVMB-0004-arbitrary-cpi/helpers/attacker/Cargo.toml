@@ -1,0 +1,18 @@
+[package]
+name = "svmb-0004-attacker"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "svmb_0004_attacker"
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+anchor-lang.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }

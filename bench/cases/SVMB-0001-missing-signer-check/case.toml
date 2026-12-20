@@ -1,0 +1,23 @@
+id = "SVMB-0001"
+title = "Vault withdraw checks the authority's address but not its signature"
+class = "SVM-01"
+class_name = "missing-signer-check"
+group = "account-checks"
+owasp = ["SC01:2026"]
+severity = "critical"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "withdraw"
+account = "authority"
+summary = "withdraw uses has_one to match the authority's address against the vault, but the authority is an unchecked account, so it never has to sign. Anyone can name the real authority and send the funds to themselves."
+
+[proof]
+oracle = "attacker lamports increase by the withdrawn amount and the vault decreases by the same amount"
+
+[[patches]]
+file = "patches/fix.diff"

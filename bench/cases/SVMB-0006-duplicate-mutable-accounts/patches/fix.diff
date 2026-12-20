@@ -1,0 +1,10 @@
+--- a/program/src/lib.rs
++++ b/program/src/lib.rs
+@@ -32,6 +32,7 @@
+     pub fn transfer_points<'info>(ctx: Context<'info, TransferPoints<'info>>, amount: u64) -> Result<()> {
+         let from_info: &AccountInfo<'info> = &ctx.accounts.from;
+         let to_info: &AccountInfo<'info> = &ctx.accounts.to;
++        require_keys_neq!(from_info.key(), to_info.key(), PointsError::SameAccount);
+         let mut from = Account::<Balance>::try_from(from_info)?;
+         let mut to = Account::<Balance>::try_from(to_info)?;
+         require_keys_eq!(from.owner, ctx.accounts.owner.key(), PointsError::NotOwner);

@@ -1,0 +1,24 @@
+id = "SVMB-0002"
+title = "Treasury withdraw trusts a config account without checking its owner"
+class = "SVM-02"
+class_name = "missing-owner-check"
+group = "account-checks"
+owasp = ["SC01:2026", "SC05:2026"]
+severity = "critical"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+program_name = "svmb_0002"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "withdraw"
+account = "config"
+summary = "withdraw deserializes the admin from an unchecked config account. Anchor's discriminator check passes for any account with the right bytes, so an attacker can supply a config account they created with themselves as admin and drain the vault."
+
+[proof]
+oracle = "attacker lamports increase by the withdrawn amount and the vault decreases by the same amount"
+
+[[patches]]
+file = "patches/fix.diff"

@@ -1,0 +1,21 @@
+--- a/program/src/lib.rs
++++ b/program/src/lib.rs
+@@ -29,9 +29,6 @@
+     pub fn redeem(ctx: Context<Redeem>) -> Result<()> {
+         ctx.accounts.vault.sub_lamports(REWARD)?;
+         ctx.accounts.owner.add_lamports(REWARD)?;
+-        let rent = ctx.accounts.ticket.get_lamports();
+-        ctx.accounts.ticket.sub_lamports(rent)?;
+-        ctx.accounts.owner.add_lamports(rent)?;
+         Ok(())
+     }
+ }
+@@ -66,7 +63,7 @@
+ pub struct Redeem<'info> {
+     #[account(mut, seeds = [b"vault"], bump)]
+     pub vault: Account<'info, Vault>,
+-    #[account(mut, seeds = [b"ticket", owner.key().as_ref()], bump, has_one = owner)]
++    #[account(mut, seeds = [b"ticket", owner.key().as_ref()], bump, has_one = owner, close = owner)]
+     pub ticket: Account<'info, Ticket>,
+     #[account(mut)]
+     pub owner: Signer<'info>,

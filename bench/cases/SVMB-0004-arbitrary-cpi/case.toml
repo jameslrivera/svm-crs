@@ -1,0 +1,26 @@
+id = "SVMB-0004"
+title = "Invoice payout calls a caller-chosen payment program with the vault's signature"
+class = "SVM-04"
+class_name = "arbitrary-cpi"
+group = "cpi"
+owasp = ["SC06:2026"]
+severity = "critical"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "pay_invoice"
+account = "payment_program"
+summary = "pay_invoice builds a transfer instruction for whatever payment_program the caller passes and signs it with the vault PDA. A malicious program receives the vault's signer privilege and moves the whole vault, not just the invoice amount."
+
+[proof]
+oracle = "attacker receives far more than their invoice amount from the vault"
+
+[[helpers]]
+path = "helpers/attacker"
+
+[[patches]]
+file = "patches/fix.diff"

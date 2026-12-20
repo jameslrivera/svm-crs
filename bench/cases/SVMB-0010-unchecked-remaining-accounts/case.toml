@@ -1,0 +1,23 @@
+id = "SVMB-0010"
+title = "Withdraw-all trusts deposit records passed in remaining_accounts"
+class = "SVM-10"
+class_name = "unchecked-remaining-accounts"
+group = "account-checks"
+owasp = ["SC05:2026"]
+severity = "critical"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "withdraw_all"
+account = "remaining_accounts"
+summary = "withdraw_all sums deposit records read from remaining_accounts, which Anchor never validates. Only the discriminator and the stored owner field are checked, so an attacker passes records they created themselves with any amount."
+
+[proof]
+oracle = "attacker withdraws more lamports than they deposited"
+
+[[patches]]
+file = "patches/fix.diff"

@@ -1,0 +1,23 @@
+id = "SVMB-0006"
+title = "Point transfer lets the same balance be both sender and receiver"
+class = "SVM-06"
+class_name = "duplicate-mutable-accounts"
+group = "account-lifecycle"
+owasp = ["SC05:2026"]
+severity = "critical"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "transfer_points"
+account = "from, to"
+summary = "transfer_points loads from and to as unchecked accounts, so Anchor 1.x's duplicate mutable account check does not apply. Passing the same balance twice writes the receiver's copy last, doubling the balance on each call, which can then be withdrawn as lamports."
+
+[proof]
+oracle = "attacker withdraws more lamports than they deposited"
+
+[[patches]]
+file = "patches/fix.diff"

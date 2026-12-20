@@ -1,0 +1,23 @@
+id = "SVMB-0003"
+title = "Admin withdraw accepts a user profile in place of the admin config"
+class = "SVM-03"
+class_name = "type-cosplay"
+group = "account-checks"
+owasp = ["SC05:2026"]
+severity = "critical"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "withdraw"
+account = "admin_config"
+summary = "Profiles and the admin config are stored as raw Borsh data with the same layout and no type tag. withdraw checks only that the account is owned by the program, so a user's own profile parses as an admin config naming that user as admin."
+
+[proof]
+oracle = "attacker withdraws vault lamports using their profile as the admin config"
+
+[[patches]]
+file = "patches/fix.diff"

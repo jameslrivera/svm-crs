@@ -1,0 +1,11 @@
+--- a/program/src/lib.rs
++++ b/program/src/lib.rs
+@@ -45,7 +45,7 @@
+ pub struct Withdraw<'info> {
+     #[account(mut, seeds = [b"vault", authority.key().as_ref()], bump, has_one = authority)]
+     pub vault: Account<'info, Vault>,
+-    pub authority: UncheckedAccount<'info>,
++    pub authority: Signer<'info>,
+     #[account(mut)]
+     pub recipient: SystemAccount<'info>,
+ }

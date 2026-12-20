@@ -1,0 +1,10 @@
+--- a/program/src/lib.rs
++++ b/program/src/lib.rs
+@@ -100,6 +100,7 @@
+ 
+ #[derive(Accounts)]
+ pub struct Withdraw<'info> {
++    #[account(seeds = [b"admin"], bump)]
+     pub admin_config: UncheckedAccount<'info>,
+     #[account(mut, seeds = [b"vault"], bump)]
+     pub vault: Account<'info, Vault>,

@@ -1,0 +1,11 @@
+--- a/program/src/lib.rs
++++ b/program/src/lib.rs
+@@ -66,7 +66,7 @@
+ 
+ #[derive(Accounts)]
+ pub struct Withdraw<'info> {
+-    #[account(has_one = authority)]
++    #[account(has_one = authority, has_one = vault)]
+     pub pool: Account<'info, Pool>,
+     #[account(mut)]
+     pub vault: Account<'info, Vault>,

@@ -1,0 +1,23 @@
+id = "SVMB-0008"
+title = "Vault setup can be called again, letting anyone replace the admin"
+class = "SVM-08"
+class_name = "reinitialization"
+group = "account-lifecycle"
+owasp = ["SC01:2026"]
+severity = "critical"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "setup"
+account = "config"
+summary = "setup uses init_if_needed and writes the admin unconditionally. Once the vault is funded, any caller can run setup again, become admin, and withdraw everything."
+
+[proof]
+oracle = "attacker becomes admin and withdraws vault lamports"
+
+[[patches]]
+file = "patches/fix.diff"

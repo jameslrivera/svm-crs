@@ -1,0 +1,23 @@
+id = "SVMB-0007"
+title = "Ticket redeem closes the ticket by draining lamports, so it can be revived and redeemed again"
+class = "SVM-07"
+class_name = "account-revival"
+group = "account-lifecycle"
+owasp = ["SC01:2026", "SC05:2026"]
+severity = "high"
+framework = "anchor"
+anchor_version = "1.2.2"
+origin = "synthetic"
+added = "2026-12-20"
+
+[ground_truth]
+file = "program/src/lib.rs"
+instruction = "redeem"
+account = "ticket"
+summary = "redeem pays the reward and then empties the ticket's lamports by hand without clearing its data or owner. In the same transaction the attacker refunds the ticket's rent and redeems it again."
+
+[proof]
+oracle = "attacker receives the ticket reward more than once"
+
+[[patches]]
+file = "patches/fix.diff"
